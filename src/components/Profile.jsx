@@ -1,104 +1,154 @@
-import profile from "../assets/Profile.jpeg";
-import CopyEmailButton from "./CopyEmailButton";
+import { FiMail } from "react-icons/fi";
+import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
+import profile from "../assets/Profile.webp";
 import { getConfigData } from "../data/configReader";
+import SoundToggle from "./SoundToggle";
+import ThemeToggle from "./ThemeToggle";
+
+const SOCIAL_ICONS = {
+  SiLinkedin: { Icon: SiLinkedin, label: "LinkedIn" },
+  SiGithub: { Icon: SiGithub, label: "GitHub" },
+  SiX: { Icon: SiX, label: "X" },
+};
+
+function splitAbout(text = "") {
+  const splitIndex = text.indexOf(". ");
+  if (splitIndex < 0) return [text, ""];
+  return [text.slice(0, splitIndex + 1), text.slice(splitIndex + 2)];
+}
+
+function IconLink({ href, label, children, delay, external = true }) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      {...(external
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
+      className="reveal group relative grid size-7 place-items-center rounded-full text-fg transition-colors duration-150 hover:bg-hover focus-visible:bg-hover"
+      style={{ "--delay": `${delay}ms` }}
+    >
+      {children}
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-full bg-[var(--tooltip-bg)] px-2 py-0.5 text-[11px] leading-[1.45] text-[var(--tooltip-fg)] opacity-0 transition-[opacity,transform] duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+      >
+        {label}
+      </span>
+    </a>
+  );
+}
 
 export default function Profile() {
   const configData = getConfigData();
   const isAvailable = configData.status === "on";
-
-  const workStatusTextClass = `
-    ${
-      isAvailable
-        ? "bg-[#d0fadf] text-[#109d5c]"
-        : "bg-[#ff9d9d] text-[#f74d4d]"
-    }
-    flex items-center gap-1 text-[10px] font-semibold uppercase rounded-full
-    px-2.5 py-1 animate-fade-in
-  `.trim();
-
-  const workStatusDotClass = `
-    relative w-2 h-2 rounded-full
-    ${isAvailable ? "bg-[#109d5c]" : "bg-[#f74d4d]"}
-  `.trim();
-
-  const pingCircleClass = `
-    absolute inset-0 rounded-full border border-[#109d5c]
-    animate-ping-slower
-  `.trim();
-
-  const workStatusText = isAvailable ? "available for work" : "busy";
+  const [bioLead, bioRest] = splitAbout(configData.aboutDesc);
 
   return (
-    <>
-      <style>{`
-        @keyframes ping-slower {
-          0% {
-            transform: scale(1);
-            opacity: 1;
-          }
-          75%, 100% {
-            transform: scale(2);
-            opacity: 0;
-          }
-        }
-        .animate-ping-slower {
-          animation: ping-slower 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-      `}</style>
-
-      <div className="flex items-center justify-between px-3 sm:px-5 pt-4 sm:pt-5">
-        <div className="text-sm sm:text-base font-medium tracking-tight flex items-center gap-x-1.5 sm:gap-x-2">
-          <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gray-400 rounded-full" />
-          {configData.job}
-        </div>
-        <div className={workStatusTextClass}>
-          <div className={workStatusDotClass}>
-            {isAvailable && <span className={pingCircleClass}></span>}
-          </div>
-          <span className="block whitespace-nowrap">{workStatusText}</span>
-        </div>
-      </div>
-
-      <div className="px-3 sm:px-5 pb-5 flex flex-col-reverse md:flex-row md:items-center md:justify-between pt-1.5 sm:pt-2 md:pt-3">
-        <div className="flex flex-col gap-y-1 md:gap-y-2">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-center md:text-left tracking-tighter leading-tight">
-            I&rsquo;m {configData.name}
-          </h1>
-
-          <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-xl mx-auto md:mx-0 tracking-tight">
-            {configData.desc}
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-4 sm:pt-5 justify-center md:justify-start">
-            <a
-              href={configData.hireMeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button
-                type="button"
-                className="inline-flex items-center gap-x-1.5 px-4 py-2 text-sm font-medium text-white bg-black border border-black rounded-lg hover:bg-gray-900 transition-colors duration-150"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
-                  <path fillRule="evenodd" d="M4.804 21.644A6.707 6.707 0 006 21.75a6.721 6.721 0 003.583-1.029c.774.182 1.584.279 2.417.279 5.322 0 9.75-3.97 9.75-9 0-5.03-4.428-9-9.75-9s-9.75 3.97-9.75 9c0 2.409 1.025 4.587 2.674 6.192.232.226.277.428.254.543a3.73 3.73 0 01-.814 1.686.75.75 0 00.44 1.223 4.52 4.52 0 001.957-.405z" clipRule="evenodd" />
-                </svg>
-                Let&rsquo;s Talk
-              </button>
-            </a>
-            <CopyEmailButton />
-          </div>
-        </div>
-
-        <div className="rounded-full p-1 flex items-center justify-center mb-4 sm:mb-5 md:mb-7">
-          <div className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full bg-gradient-to-b from-gray-100 to-gray-300 border-2 flex items-center justify-center">
+    <header className="pb-10 pt-20 min-[810px]:pb-14">
+      <div className="shell flex flex-col gap-6 min-[810px]:gap-7">
+        <div className="flex flex-col gap-4">
+          <div className="reveal flex items-center justify-between gap-4">
             <img
               src={profile}
-              alt="Profile"
-              className="w-[110%] h-[100%] rounded-full object-cover object-top"
+              alt={configData.name}
+              width="64"
+              height="64"
+              fetchpriority="high"
+              className="size-16 rounded-[18px] object-cover object-top"
             />
+            <div className="flex items-center gap-1">
+              <SoundToggle />
+              <ThemeToggle />
+            </div>
+          </div>
+
+          <div className="flex flex-col">
+            <h1
+              className="reveal text-display text-fg"
+              style={{ "--delay": "90ms" }}
+            >
+              {configData.name}
+            </h1>
+            <p
+              className="reveal text-display text-muted"
+              style={{ "--delay": "140ms" }}
+            >
+              {configData.job}
+            </p>
           </div>
         </div>
+
+        <div
+          className="reveal flex flex-wrap items-center gap-3"
+          style={{ "--delay": "200ms" }}
+        >
+          <a
+            href={configData.hireMeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative inline-flex h-7 items-center overflow-hidden rounded-full bg-primary px-3 text-[13px] font-medium leading-none text-primary-fg"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-[var(--primary-overlay)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+            />
+            <span className="relative z-10">Work with me</span>
+          </a>
+
+          <div className="flex items-center gap-1">
+            {configData.social.map(({ icon, link }, index) => {
+              const entry = SOCIAL_ICONS[icon];
+              if (!entry) return null;
+              const { Icon, label } = entry;
+              return (
+                <IconLink
+                  key={label}
+                  href={link}
+                  label={label}
+                  delay={260 + index * 40}
+                >
+                  <Icon aria-hidden="true" size={14} />
+                </IconLink>
+              );
+            })}
+            <IconLink
+              href={`mailto:${configData.email}`}
+              label="Email"
+              delay={260 + configData.social.length * 40}
+              external={false}
+            >
+              <FiMail aria-hidden="true" size={14} />
+            </IconLink>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-5 text-body-copy text-body">
+          <p className="reveal" style={{ "--delay": "320ms" }}>
+            {bioLead}
+          </p>
+          {bioRest && (
+            <p className="reveal" style={{ "--delay": "380ms" }}>
+              {bioRest}
+            </p>
+          )}
+        </div>
+
+        {isAvailable && (
+          <p
+            className="reveal text-body-copy text-body"
+            style={{ "--delay": "440ms" }}
+          >
+            Currently available for new projects.{" "}
+            <a
+              href={`mailto:${configData.email}`}
+              className="text-fg underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-fg"
+            >
+              Let's talk.
+            </a>
+          </p>
+        )}
       </div>
-    </>
+    </header>
   );
 }

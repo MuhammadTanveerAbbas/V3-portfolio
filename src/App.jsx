@@ -1,20 +1,24 @@
 import "./App.css";
 import Navbar from "./components/Navbar";
-import Social from "./components/Social";
+import Footer from "./components/Footer";
+import ClickSplash from "./components/ClickSplash";
 import SiteRoutes from "./routes/SiteRoutes";
 
 function App() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-page focus:px-4 focus:py-2 focus:text-sm focus:text-fg focus:ring-1 focus:ring-line"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <div className="pt-[5rem] px-2 sm:px-4 py-2 min-h-screen bg-[#f5f5f5]">
-        <div className="mx-auto max-w-xl bg-white rounded-xl shadow-lg">
-          <div className="flex flex-col">
-            <SiteRoutes />
-            <Social />
-          </div>
-        </div>
-      </div>
+      <ClickSplash />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <SiteRoutes />
+      </main>
+      <Footer />
     </>
   );
 }

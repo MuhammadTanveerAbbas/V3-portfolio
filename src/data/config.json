@@ -1,30 +1,109 @@
 {
-  "job": "Website Developer",
+  "job": "B2B-Focused Software Developer",
   "name": "Tanveer",
   "desc": "Developer, Creator & Lifelong Learner",
-  "aboutDesc": "I’m Tanveer, a Website Developer focused on crafting sleek high performance websites. I specialize in building responsive, scalable, and visually engaging web experiences using latest technologies.",
+  "aboutDesc": "I’m Tanveer, a B2B-focused software developer building web software that helps businesses grow. My tools of choice are React, Next.js, and Tailwind CSS.",
   "email": "muhammadtanveerabbas.dev@gmail.com",
   "status": "on",
-  "hireMeLink": "https://www.linkedin.com/in/muhammadtanveerabbas/",
+  "hireMeLink": "https://cal.com/muhammadtanveerabbas",
   "projects": [
     {
-      "project-image-url": "/icon-1.jpg",
-      "project-name": "Layers Editor",
-      "project-desc": "GSAP + Next JS + Tailwind CSS",
-      "link": "https://layers-editor-landing-page.vercel.app/"
+      "project-icon-url": "/projects/webdesignguide-icon.webp",
+      "project-name": "Webdesignguide",
+      "project-desc": "React + TypeScript + Tailwind CSS",
+      "project-tagline": "Open atlas of design styles and systems",
+      "link": "https://webdesignguide.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/webdesignguide",
+      "project-colors": [
+        "#F2B53C",
+        "#6ED47A",
+        "#5BB6F2"
+      ]
+    },
+    {
+      "project-icon-url": "/projects/pitch-wars-icon.webp",
+      "project-name": "Pitch Wars",
+      "project-desc": "React + TypeScript + Tailwind CSS",
+      "project-tagline": "Turn-based AI startup simulator, survive ten rounds",
+      "link": "https://pitch-wars.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/pitch-wars-game",
+      "project-colors": [
+        "#E8A72C",
+        "#F7D98A"
+      ]
+    },
+    {
+      "project-icon-url": "/projects/stack-panic-icon.webp",
+      "project-name": "Stack Panic",
+      "project-desc": "React + TypeScript + dnd-kit",
+      "project-tagline": "Drag your team onto tasks before crashes",
+      "link": "https://stack-panic.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/stack-panic-game",
+      "project-colors": [
+        "#2FD482",
+        "#2BC4A6"
+      ]
+    },
+    {
+      "project-icon-url": "/projects/nebula-runner-icon.webp",
+      "project-name": "Nebula Runner",
+      "project-desc": "Next.js + TypeScript + Tailwind CSS",
+      "project-tagline": "Endless space runner, dodge asteroids, collect orbs",
+      "link": "https://nebula-space-runner.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/Nebula-Runner-Game",
+      "project-colors": [
+        "#CBD3DD",
+        "#5E7A9B"
+      ]
+    },
+    {
+      "project-icon-url": "/projects/devpulse-map-icon.webp",
+      "project-name": "DevPulse Map",
+      "project-desc": "Next.js + TypeScript + d3-geo",
+      "project-tagline": "Real-time developer ecosystem dashboard across 44+ countries",
+      "link": "https://devpulse-map.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/devpulse-map",
+      "project-colors": [
+        "#2FA3E8",
+        "#55E1E8"
+      ]
+    },
+    {
+      "project-icon-url": "/projects/zones-world-clock-icon.webp",
+      "project-name": "Zones World Clock",
+      "project-desc": "Next.js + TypeScript + date-fns-tz",
+      "project-tagline": "A minimal world clock for working professionals",
+      "link": "https://zone-world-clock.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/zones-world-clock",
+      "project-colors": [
+        "#D5D9DE",
+        "#C2A15C"
+      ]
+    },
+    {
+      "project-icon-url": "/projects/devcard-icon.webp",
+      "project-name": "Devcard",
+      "project-desc": "Next.js + TypeScript + Three.js",
+      "project-tagline": "Interactive 3D developer card, links and payments",
+      "link": "https://mta-devcard.vercel.app/",
+      "repo": "https://github.com/MuhammadTanveerAbbas/Devcard",
+      "project-colors": [
+        "#FAFAFA",
+        "#A0A0A1"
+      ]
     }
   ],
   "social": [
     {
-      "icon": "FaLinkedinIn",
+      "icon": "SiLinkedin",
       "link": "https://www.linkedin.com/in/muhammadtanveerabbas/"
     },
     {
-      "icon": "FaGithub",
+      "icon": "SiGithub",
       "link": "https://github.com/MuhammadTanveerAbbas"
     },
     {
-      "icon": "FaXTwitter",
+      "icon": "SiX",
       "link": "https://x.com/m_tanveerabbas"
     }
   ]

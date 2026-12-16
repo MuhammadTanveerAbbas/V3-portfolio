@@ -3,9 +3,79 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="src/assets/app-icon.webp" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanveer - Portfolio</title>
+  <meta name="theme-color" content="#fafafa" />
+
+  <title>Tanveer · B2B Software Developer</title>
+  <meta name="description" content="Tanveer is a B2B-focused software developer building web software that helps businesses grow." />
+  <meta name="author" content="Tanveer" />
+  <meta name="application-name" content="Tanveer" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Tanveer" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tanveer" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Tanveer · B2B Software Developer" />
+  <meta property="og:description" content="B2B-focused software developer building web software with React, Next.js, and Tailwind CSS." />
+  <meta property="og:image" content="/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Black rounded square with the white Tanveer monogram, the name Tanveer, the role B2B-focused Software Developer, and the tagline Building web software that helps businesses grow." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tanveer · B2B Software Developer" />
+  <meta name="twitter:description" content="B2B-focused software developer building web software with React, Next.js, and Tailwind CSS." />
+  <meta name="twitter:creator" content="@m_tanveerabbas" />
+  <meta name="twitter:image" content="/og.png" />
+  <meta name="twitter:image:alt" content="Black rounded square with the white Tanveer monogram, the name Tanveer, the role B2B-focused Software Developer, and the tagline Building web software that helps businesses grow." />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Tanveer",
+      "alternateName": "Muhammad Tanveer Abbas",
+      "jobTitle": "B2B-Focused Software Developer",
+      "email": "mailto:muhammadtanveerabbas.contact@gmail.com",
+      "image": "/og.png",
+      "knowsAbout": ["React", "Next.js", "Tailwind CSS", "TypeScript", "Node.js"],
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadtanveerabbas/",
+        "https://github.com/MuhammadTanveerAbbas",
+        "https://x.com/m_tanveerabbas"
+      ]
+    }
+  </script>
+
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+
+  <script>
+    (function () {
+      var savedTheme = null;
+      try {
+        savedTheme = window.localStorage.getItem("portfolio-theme");
+      } catch (error) {
+        savedTheme = null;
+      }
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var isDark = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+      document.documentElement.classList.toggle("dark", isDark);
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+      document.querySelectorAll("meta[name='theme-color']").forEach(function (meta) {
+        meta.content = isDark ? "#0f0f0f" : "#fafafa";
+      });
+    })();
+  </script>
 </head>
 
 <body class="">
