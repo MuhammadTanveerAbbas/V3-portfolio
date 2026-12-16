@@ -25,7 +25,7 @@ function IconLink({ href, label, children, delay, external = true }) {
       {...(external
         ? { target: "_blank", rel: "noopener noreferrer" }
         : {})}
-      className="reveal group relative grid size-7 place-items-center rounded-full text-fg transition-colors duration-150 hover:bg-hover focus-visible:bg-hover"
+      className="reveal group relative grid size-8 place-items-center rounded-full text-fg transition-colors duration-150 hover:bg-hover focus-visible:bg-hover active:bg-hover min-[810px]:size-7"
       style={{ "--delay": `${delay}ms` }}
     >
       {children}
@@ -45,7 +45,7 @@ export default function Profile() {
   const [bioLead, bioRest] = splitAbout(configData.aboutDesc);
 
   return (
-    <header className="pb-10 pt-20 min-[810px]:pb-14">
+    <header className="pb-8 pt-16 min-[810px]:pb-14 min-[810px]:pt-20">
       <div className="shell flex flex-col gap-6 min-[810px]:gap-7">
         <div className="flex flex-col gap-4">
           <div className="reveal flex items-center justify-between gap-4">
@@ -55,7 +55,7 @@ export default function Profile() {
               width="64"
               height="64"
               fetchpriority="high"
-              className="size-16 rounded-[18px] object-cover object-top"
+              className="size-14 rounded-2xl object-cover object-top min-[810px]:size-16 min-[810px]:rounded-[18px]"
             />
             <div className="flex items-center gap-1">
               <SoundToggle />
@@ -63,15 +63,15 @@ export default function Profile() {
             </div>
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <h1
-              className="reveal text-display text-fg"
+              className="reveal text-balance break-words text-display text-fg"
               style={{ "--delay": "90ms" }}
             >
               {configData.name}
             </h1>
             <p
-              className="reveal text-display text-muted"
+              className="reveal text-pretty text-display text-muted"
               style={{ "--delay": "140ms" }}
             >
               {configData.job}
@@ -80,14 +80,14 @@ export default function Profile() {
         </div>
 
         <div
-          className="reveal flex flex-wrap items-center gap-3"
+          className="reveal flex flex-wrap items-center gap-2.5 min-[810px]:gap-3"
           style={{ "--delay": "200ms" }}
         >
           <a
             href={configData.hireMeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex h-7 items-center overflow-hidden rounded-full bg-primary px-3 text-[13px] font-medium leading-none text-primary-fg"
+            className="group relative inline-flex h-8 items-center overflow-hidden rounded-full bg-primary px-3.5 text-[13px] font-medium leading-none text-primary-fg min-[810px]:h-7 min-[810px]:px-3"
           >
             <span
               aria-hidden="true"
@@ -123,12 +123,12 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 text-body-copy text-body">
-          <p className="reveal" style={{ "--delay": "320ms" }}>
+        <div className="flex flex-col gap-4 text-body-copy text-body min-[810px]:gap-5">
+          <p className="reveal text-pretty" style={{ "--delay": "320ms" }}>
             {bioLead}
           </p>
           {bioRest && (
-            <p className="reveal" style={{ "--delay": "380ms" }}>
+            <p className="reveal text-pretty" style={{ "--delay": "380ms" }}>
               {bioRest}
             </p>
           )}

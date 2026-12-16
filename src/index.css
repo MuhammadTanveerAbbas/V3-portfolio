@@ -261,7 +261,9 @@
 /* Hover focus lists */
 @media (hover: hover) {
   :is(.services-list, .stack-list) > li {
-    transition: opacity 200ms ease;
+    transition:
+      opacity 200ms ease,
+      background-color 200ms ease;
   }
 
   :is(.services-list, .stack-list):hover > li {
@@ -270,6 +272,11 @@
 
   :is(.services-list, .stack-list):hover > li:hover {
     opacity: 1;
+  }
+
+  .services-list > li:hover {
+    z-index: 10;
+    background: var(--hover-bg);
   }
 }
 
@@ -363,6 +370,25 @@
   }
 }
 
+/* Small screens and touch devices: no preview popup, no sticky tap hover */
+@media (hover: none), (max-width: 809.98px) {
+  .service-preview {
+    display: none;
+  }
+
+  .services-list > li:hover {
+    background: transparent;
+    z-index: auto;
+  }
+}
+
+/* Touch devices: no hover tooltips */
+@media (hover: none) {
+  [role="tooltip"] {
+    display: none;
+  }
+}
+
 .splash > span {
   position: absolute;
   width: 3px;
@@ -393,6 +419,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
+
+@media (max-width: 809.98px), (hover: none) {
   .splash {
     display: none;
   }

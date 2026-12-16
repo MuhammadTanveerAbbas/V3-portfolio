@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { GooeyNavbar } from "./gooey-navbar";
 
@@ -37,6 +37,14 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const activeIndex = getActiveIndex(location.pathname, location.hash);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!location.hash) return;
@@ -64,22 +72,37 @@ export default function Navbar() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
-      <div className="pointer-events-auto">
-        <GooeyNavbar
-          items={NAV_ITEMS}
-          activeIndex={activeIndex}
-          onSelect={handleSelect}
-          pillColor="var(--primary)"
-          textColor="color-mix(in srgb, var(--primary-fg) 72%, transparent)"
-          hoverTextColor="var(--primary-fg)"
-          fontSize={12}
-          paddingX={10}
-          paddingY={8}
-          cornerRadius={999}
-          gap={2}
-          neighborPush={12}
-        />
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 h-24 transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+        style={{
+          background: "color-mix(in srgb, var(--page) 50%, transparent)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          maskImage: "linear-gradient(to bottom, black 35%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 35%, transparent)",
+        }}
+      />
+      <div className="relative flex justify-center px-3 pt-3 sm:pt-4">
+        <div className="pointer-events-auto">
+          <GooeyNavbar
+            items={NAV_ITEMS}
+            activeIndex={activeIndex}
+            onSelect={handleSelect}
+            pillColor="var(--primary)"
+            textColor="color-mix(in srgb, var(--primary-fg) 72%, transparent)"
+            hoverTextColor="var(--primary-fg)"
+            fontSize={12}
+            paddingX={10}
+            paddingY={8}
+            cornerRadius={999}
+            gap={2}
+            neighborPush={12}
+          />
+        </div>
       </div>
     </div>
   );

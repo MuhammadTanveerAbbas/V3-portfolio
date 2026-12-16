@@ -80,13 +80,13 @@ export default function FAQ() {
   ];
 
   return (
-    <section id="faq" aria-labelledby="faq-label" className="pb-8 min-[810px]:pb-9">
+    <section id="faq" aria-labelledby="faq-label" className="pb-6 min-[810px]:pb-9">
       <div className="shell flex flex-col">
         <Reveal as="h2" id="faq-label" className="section-label">
           FAQ
         </Reveal>
 
-        <Reveal as="div" delay={80} className="mt-3">
+        <Reveal as="div" delay={80} className="mt-2 min-[810px]:mt-3">
           {items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
@@ -98,9 +98,9 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 py-3.5 text-left text-body-copy text-fg"
+                    className="flex w-full items-center justify-between gap-3 py-3 text-left text-[14px] leading-[1.55] text-fg min-[810px]:gap-4 min-[810px]:py-3.5 min-[810px]:text-body-copy"
                   >
-                    <span>{item.question}</span>
+                    <span className="min-w-0 text-pretty">{item.question}</span>
                     <span className={isOpen ? "rotate-90" : ""}>
                       <Chevron />
                     </span>
@@ -116,7 +116,7 @@ export default function FAQ() {
                 >
                   <div className="overflow-hidden">
                     <p
-                      className={`pb-3.5 pr-8 text-body-copy text-label transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`pb-3 pr-6 text-[14px] leading-[1.6] text-label transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-[810px]:pb-3.5 min-[810px]:pr-8 min-[810px]:text-body-copy ${
                         isOpen
                           ? "translate-y-0 opacity-100"
                           : "translate-y-1.5 opacity-0"
@@ -131,7 +131,7 @@ export default function FAQ() {
           })}
         </Reveal>
 
-        <Reveal as="p" delay={140} className="mt-5 text-body-copy text-body">
+        <Reveal as="p" delay={140} className="mt-4 text-[14px] leading-[1.6] text-body min-[810px]:mt-5 min-[810px]:text-body-copy">
           Still have a question?{" "}
           <a href={`mailto:${configData.email}`} className={LINK_CLASS}>
             Ask me directly.

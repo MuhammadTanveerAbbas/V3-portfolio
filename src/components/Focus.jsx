@@ -50,7 +50,7 @@ export default function Focus() {
           {FOCUS.map(({ title, detail, category, brands }) => (
             <li
               key={title}
-              className="group relative -mx-2 rounded-xl px-2 py-1.5 transition-colors duration-200 hover:z-10 hover:bg-hover"
+              className="group relative -mx-2 rounded-xl px-2 py-1.5"
             >
               <h3 className="text-[16px] font-medium leading-6 tracking-[-0.01em] text-fg">
                 {title}
