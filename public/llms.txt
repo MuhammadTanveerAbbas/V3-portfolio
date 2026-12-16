@@ -1,0 +1,18 @@
+# Tanveer - B2B Software Developer
+
+> Personal portfolio of Muhammad Tanveer Abbas, a B2B-focused software developer building web software with React, Next.js and Tailwind CSS. Based in Faisalabad, Pakistan, working remotely with teams and founders worldwide.
+
+## Pages
+
+- [Home](https://tanveer-v3-portfolio.vercel.app/): intro, selected work, services, stack, FAQ and contact.
+
+## Links
+
+- [GitHub](https://github.com/MuhammadTanveerAbbas)
+- [LinkedIn](https://www.linkedin.com/in/muhammadtanveerabbas/)
+- [X](https://x.com/m_tanveerabbas)
+- [Book a call](https://cal.com/muhammadtanveerabbas)
+
+## Optional
+
+- [Source code](https://github.com/MuhammadTanveerAbbas/V3-portfolio): the React and Vite code behind this site.

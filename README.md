@@ -6,6 +6,21 @@
 
 Tanveer's personal portfolio. A small, fast static site built with React and Vite.
 
+<p>
+  <a href="https://tanveer-v3-portfolio.vercel.app/"><img alt="Live site" src="https://img.shields.io/badge/live_site-tanveer--v3--portfolio.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+</p>
+
+<p>
+  <a href="https://react.dev"><img alt="React 18" src="https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white" /></a>
+  <a href="https://vite.dev"><img alt="Vite 7" src="https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white" /></a>
+  <a href="https://tailwindcss.com"><img alt="Tailwind CSS 3" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" /></a>
+  <a href="https://reactrouter.com"><img alt="React Router 6" src="https://img.shields.io/badge/React_Router-6-CA4245?logo=reactrouter&logoColor=white" /></a>
+  <a href="https://developer.mozilla.org/docs/Web/JavaScript"><img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES2020-F7DF1E?logo=javascript&logoColor=black" /></a>
+  <a href="https://pnpm.io"><img alt="pnpm 10" src="https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white" /></a>
+  <a href="https://vercel.com"><img alt="Deployed on Vercel" src="https://img.shields.io/badge/deployed_on-Vercel-000000?logo=vercel&logoColor=white" /></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-3DA639?logo=opensourceinitiative&logoColor=white" /></a>
+</p>
+
 </div>
 
 ---
@@ -25,6 +40,8 @@ The third version of my portfolio, by Tanveer, a B2B-focused software developer 
 | Motion | lenis smooth scroll and CSS animations |
 | Sound | Web Audio API, audio element fallback |
 | Icons | react-icons |
+| Package manager | pnpm 10 |
+| Hosting | Vercel |
 
 ## Features
 
@@ -107,10 +124,22 @@ index.html      head meta tags, icon links and JSON-LD
 
 ## Deployment
 
-`pnpm build` produces a static `dist/` folder. Upload it to any static host, for example Vercel, and make sure unknown routes fall back to `index.html` for the router.
+The site is deployed on Vercel as the `v3-portfolio` project, and `main` is the production branch.
+
+1. Build the static output.
+   ```sh
+   pnpm build
+   ```
+2. Deploy the folder, or push to `main` and let Vercel build it.
+   ```sh
+   vercel --prod
+   ```
+
+`dist/` is a plain static folder, so any static host works. Make sure unknown routes fall back to `index.html` for the router.
 
 ## Links
 
+- Live site: https://tanveer-v3-portfolio.vercel.app/
 - GitHub: https://github.com/MuhammadTanveerAbbas
 - LinkedIn: https://www.linkedin.com/in/muhammadtanveerabbas/
 - X: https://x.com/m_tanveerabbas

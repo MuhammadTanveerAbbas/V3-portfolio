@@ -177,6 +177,7 @@
     padding-left: max(var(--gutter), calc((100% - 480px) / 2));
     padding-right: var(--gutter);
     scroll-padding-left: max(var(--gutter), calc((100% - 480px) / 2));
+    overscroll-behavior-x: contain;
   }
 }
 
