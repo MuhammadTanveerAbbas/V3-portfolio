@@ -60,7 +60,9 @@ The third version of my portfolio, by Tanveer, a B2B-focused software developer 
 | Route | Page |
 | --- | --- |
 | `/` | Home: intro, projects, focus, stack, FAQ, sign-off |
-| `*` | Not found |
+| `*` | Not found: the custom 404 page |
+
+Every unknown URL shows the `*` page, not Vercel's default `NOT_FOUND` page. That works because `vercel.json` rewrites every path to `index.html` and the router decides what to render. One tradeoff: the not-found view is served with a `200` status, which search engines can treat as a soft 404.
 
 ## Getting started
 
@@ -135,7 +137,7 @@ The site is deployed on Vercel as the `v3-portfolio` project, and `main` is the 
    vercel --prod
    ```
 
-`dist/` is a plain static folder, so any static host works. Make sure unknown routes fall back to `index.html` for the router.
+`vercel.json` at the repo root rewrites every path to `index.html`. That is what makes the custom 404 page show on Vercel for any URL, instead of Vercel's default `NOT_FOUND` page. `dist/` stays a plain static folder, but any other static host needs the same fallback rule.
 
 ## Links
 
