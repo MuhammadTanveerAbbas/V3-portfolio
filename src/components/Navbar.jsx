@@ -10,6 +10,24 @@ const NAV_ITEMS = [
   { label: "Contact", link: "/#contact" },
 ];
 
+const COMPACT_QUERY = "(max-width: 480px)";
+
+function useCompactNavbar() {
+  const [compact, setCompact] = useState(
+    () => window.matchMedia(COMPACT_QUERY).matches,
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia(COMPACT_QUERY);
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return compact;
+}
+
 function getActiveIndex(pathname, hash) {
   if (pathname === "/" && hash === "#work") return 1;
   if (pathname === "/" && hash === "#services") return 2;
@@ -38,6 +56,7 @@ export default function Navbar() {
   const location = useLocation();
   const activeIndex = getActiveIndex(location.pathname, location.hash);
   const [scrolled, setScrolled] = useState(false);
+  const compact = useCompactNavbar();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -95,12 +114,12 @@ export default function Navbar() {
             pillColor="var(--primary)"
             textColor="color-mix(in srgb, var(--primary-fg) 72%, transparent)"
             hoverTextColor="var(--primary-fg)"
-            fontSize={12}
-            paddingX={10}
+            fontSize={compact ? 10 : 11}
+            paddingX={compact ? 6 : 9}
             paddingY={8}
             cornerRadius={999}
             gap={2}
-            neighborPush={12}
+            neighborPush={compact ? 8 : 10}
           />
         </div>
       </div>
