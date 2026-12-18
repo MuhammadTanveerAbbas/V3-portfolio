@@ -101,14 +101,30 @@ function play(key) {
   const buffer = buffers[key];
 
   if (context && buffer) {
-    try {
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.connect(context.destination);
-      source.start();
+    const start = () => {
+      try {
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(context.destination);
+        source.start();
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    if (context.state === "running") {
+      if (start()) return;
+    } else if (context.state === "suspended") {
+      // Mobile browsers keep the context locked until the first gesture.
+      // Resume first, then start, so the very first tap is heard.
+      context
+        .resume()
+        .then(() => {
+          if (!start()) playFromPool(key);
+        })
+        .catch(() => playFromPool(key));
       return;
-    } catch {
-      // Fall through to the element pool.
     }
   }
 

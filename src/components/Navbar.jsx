@@ -114,12 +114,12 @@ export default function Navbar() {
             pillColor="var(--primary)"
             textColor="color-mix(in srgb, var(--primary-fg) 72%, transparent)"
             hoverTextColor="var(--primary-fg)"
-            fontSize={compact ? 10 : 11}
-            paddingX={compact ? 6 : 9}
+            fontSize={compact ? 9 : 10}
+            paddingX={compact ? 5 : 8}
             paddingY={8}
             cornerRadius={999}
             gap={2}
-            neighborPush={compact ? 8 : 10}
+            neighborPush={compact ? 6 : 8}
           />
         </div>
       </div>
